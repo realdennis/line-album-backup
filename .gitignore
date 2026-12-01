@@ -1,0 +1,26 @@
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info
+.pytest_cache/
+.venv/
+.DS_Store
+
+# Runtime state, downloaded photos, ledgers
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
+
+# Compiled Swift helpers
+scripts/scan-line-albums
+scripts/download-line-albums
+
+# Secrets
+.env
+*.env
+
+# Privacy
+.privacy/

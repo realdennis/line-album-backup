@@ -1,0 +1,20 @@
+[project]
+name = "line-album-backup"
+version = "0.1.0"
+description = "Zero-loss, resumable download ledger for LINE Desktop albums on macOS (UI automation)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+line-album-backup = "line_album_backup.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
