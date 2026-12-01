@@ -2,9 +2,10 @@
 
 # line-album-backup
 
-Zero-loss, resumable local backup for **LINE Desktop (macOS) albums** — lightweight enough to back up ~12,000 photos on a **2015 MacBook Pro (8 GB RAM)** with **0 Python runtime dependencies**.
+Zero-loss, resumable local backup for **LINE Desktop (macOS) albums** — backed up **173 albums (12,091 photos, 5.22 GiB)** in **3h 17m** of active download time on a **2015 MacBook Pro (8 GB RAM)** with **0 Python runtime dependencies**.
 
 ![macOS 12+](https://img.shields.io/badge/macOS-12%2B-0F172A?logo=apple)
+![LINE Desktop 9.8.1](https://img.shields.io/badge/LINE%20Desktop-9.8.1-00B900)
 ![Zero Python Deps](https://img.shields.io/badge/Python%20deps-0-065F46)
 ![SQLite WAL](https://img.shields.io/badge/ledger-SQLite%20WAL-0369A1)
 ![MIT License](https://img.shields.io/badge/license-MIT-334155)
@@ -18,7 +19,7 @@ Zero-loss, resumable local backup for **LINE Desktop (macOS) albums** — lightw
 ## Prerequisites
 
 - **macOS 12+** (tested on macOS 12.7.6 Intel; Apple Silicon should work)
-- **LINE Desktop 9.8.1**, signed in (English UI recommended; Chinese `全部儲存`/`全部下載`/`全部保存` supported)
+- **LINE Desktop 9.8.1 (build 3599)**, signed in (tested version; newer updates may alter UI layout; English UI recommended, Chinese `全部儲存`/`全部下載`/`全部保存` supported)
 - **Xcode Command Line Tools** (`swiftc`) + **Python 3.12+** with [`uv`](https://docs.astral.sh/uv/)
 - **Accessibility** and **Screen Recording** permissions granted to your terminal
 
@@ -47,7 +48,7 @@ Press `Ctrl+C` anytime to pause cleanly after the current album, and re-run `dow
 
 ## Docs
 
-- **[Architecture & Guarantees](docs/ARCHITECTURE.md)** — flow diagram, 2015 MacBook Pro benchmark, SQLite WAL schema, fail-closed guards, CLI flags & tests
+- **[Architecture & Guarantees](docs/ARCHITECTURE.md)** — flow diagram, real-world run metrics, SQLite WAL schema, fail-closed guards, CLI flags & tests
 - **[Demo Without Real Data](docs/DEMO.md)** — run the full workflow against `FakeLINE.app`
 - **[Privacy & Safety](docs/PRIVACY.md)** — privacy scanner and keeping `data/` private
 

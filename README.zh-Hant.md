@@ -2,9 +2,10 @@
 
 # line-album-backup
 
-零漏圖、可中斷續傳的 **LINE 桌面版（macOS）相簿本機備份工具** — 輕量到能在 **2015 MacBook Pro（8 GB RAM）** 上跑完約 12,000 張照片，且**零第三方 Python 套件依賴**。
+零漏圖、可中斷續傳的 **LINE 桌面版（macOS）相簿本機備份工具** — 於 **2015 MacBook Pro（8 GB RAM）** 實測備份 **173 本相簿（12,091 張照片、5.22 GiB）**、實際下載耗時 **3 小時 17 分**，且**零第三方 Python 依賴**。
 
 ![macOS 12+](https://img.shields.io/badge/macOS-12%2B-0F172A?logo=apple)
+![LINE Desktop 9.8.1](https://img.shields.io/badge/LINE%20Desktop-9.8.1-00B900)
 ![Zero Python Deps](https://img.shields.io/badge/Python%20deps-0-065F46)
 ![SQLite WAL](https://img.shields.io/badge/ledger-SQLite%20WAL-0369A1)
 ![MIT License](https://img.shields.io/badge/license-MIT-334155)
@@ -18,7 +19,7 @@
 ## 使用前準備
 
 - **macOS 12+**（實測 macOS 12.7.6 Intel；Apple Silicon 應可運作）
-- **LINE 桌面版 9.8.1**，已登入（建議英文介面，亦支援「全部儲存 / 全部下載 / 全部保存」）
+- **LINE 桌面版 9.8.1（build 3599）**，已登入（實測版本，更新改版可能影響版面座標；建議英文介面，亦支援「全部儲存 / 全部下載 / 全部保存」）
 - **Xcode Command Line Tools**（`swiftc`）＋ **Python 3.12+** 與 [`uv`](https://docs.astral.sh/uv/)
 - 開啟終端機的 macOS **輔助使用** 與 **螢幕錄製** 權限
 
@@ -47,7 +48,7 @@ uv run line-album-backup status
 
 ## 進階文件
 
-- **[架構設計與可靠性保證](docs/ARCHITECTURE.zh-Hant.md)** — 運作流程圖、2015 MacBook Pro 實測、SQLite WAL Schema、防護機制、CLI 參數與測試
+- **[架構設計與可靠性保證](docs/ARCHITECTURE.zh-Hant.md)** — 運作流程圖、實機數據紀錄、SQLite WAL Schema、防護機制、CLI 參數與測試
 - **[無個資 Demo 教學](docs/DEMO.md)** — 用 `FakeLINE.app` 跑完整端對端流程
 - **[隱私與安全指引](docs/PRIVACY.md)** — 隱私掃描與本機 `data/` 防護
 

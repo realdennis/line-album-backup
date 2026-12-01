@@ -6,16 +6,20 @@
 
 ![Architecture and deterministic backup flow](assets/architecture-flow.png)
 
-## Lightweight & Battle-Tested
+## Real-World Run (Measured From Logs)
 
-| Dimension | Fact |
+| Metric | Measured Result |
 | :--- | :--- |
-| **Tested Hardware** | **2015 MacBook Pro 13" (`MacBookPro12,1`)** — Dual-Core Intel Core i5 2.7 GHz, **8 GB RAM**, macOS 12.7.6 |
-| **Real-World Proof** | Core scanner, downloader, and SQLite ledger engine backed up **173 real LINE Desktop 9.8.1 albums (~12,000 photos)** with **0 dropped photos** on that 2015 8 GB machine* |
-| **Runtime Footprint** | **0 third-party Python dependencies** + compiled Swift binaries — no Docker, no browser/Electron driver, no heavy external ML libraries |
-| **Safety & Scope** | Strictly local disk, read-only scan, strict save-button allowlist (never clicks delete), `downloaded == expected` hard gate, SHA-256 verification |
+| **Environment** | **2015 MacBook Pro 13" (`MacBookPro12,1`)** — Dual-Core Intel Core i5 2.7 GHz, **8 GB RAM**, macOS 12.7.6, **LINE Desktop `9.8.1` (build `3599`)** |
+| **Full Grid Scanned** | **`187` albums** (`13,094` photos indexed; `14` skipped via triage, `173` selected) |
+| **Backed Up & Verified** | **`173` albums** (`2`–`992` photos/album, avg `69.9`), **`12,091` photos** (`5.22 GiB` / `5.61 GB` on disk), **`0` dropped photos** |
+| **Automated Download Time** | **`196.6 min` (`3h 17m`)** active `start -> batch_end` sum across 20 batch runs for `172` albums / `12,071` photos (excluding idle pauses; 1 initial 20-photo canary album ran separately) |
+| **Batch Breakdown** | Wave 1: **`99` albums / `9,220` photos** in **`137.8 min`** (12 batches) · Wave 2: **`73` albums / `2,851` photos** in **`58.7 min`** (8 batches) |
+| **Average Throughput** | **`61.4` photos/min** (~**`68.6s`/album** including scroll, double OCR, `NSOpenPanel`, LINE download wait, and atomic move) |
+| **Guards Triggered (Log)** | **`5`** `NSOpenPanel` `Where:` retries (`panel_retry`), **`7`** transient retries (`retry`), **`9`** header OCR title mismatches caught fail-closed (resolved via `--trust-count`), **`0`** wrong folders, **`0`** delete clicks |
+| **Runtime Footprint** | **0 third-party Python dependencies** (`dependencies = []`) + compiled Swift binaries (`swiftc -O`) — no Docker, no browser/Electron driver |
 
-*\*After trimming personal workflows into this standalone open-source package, the CLI and Swift helpers were re-verified end-to-end against `FakeLINE.app` plus 15 synthetic OCR golden fixtures (`24 passed, 1 skipped` + `1 passed` live UI E2E). Test `--probe-only` and `--dry-run` on one row first on real LINE.*
+*Numbers above come from the actual `download-log.jsonl` and SQLite ledger of the core engine run. After trimming personal workflows into this standalone open-source package, the CLI and Swift helpers were re-verified via `FakeLINE.app` E2E + 15 synthetic OCR golden fixtures (`24 passed, 1 skipped` + `1 passed` live UI E2E); run `--probe-only` and `--dry-run` on one row first on live LINE.*
 
 ## Why It Is Deterministic
 
